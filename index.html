@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111416" />
+    <meta name="description" content="Интерактивная 3D-прогулка по комнате и прихожей." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Дом · интерактивный тур</title>
+    <script type="module" crossorigin src="./assets/index-DeTo4geG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C7WkLaEt.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="Интерактивная 3D-модель комнаты и прихожей"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="topbar glass">
+        <a class="brand" href="#" aria-label="Дом, начало тура">
+          <span class="brand-mark">д</span>
+          <span class="brand-copy"><strong>дом</strong><small>виртуальная прогулка</small></span>
+        </a>
+        <div class="top-meta"><span class="live-dot"></span><span>3D · ИНТЕРАКТИВНЫЙ ТУР</span></div>
+        <button class="icon-button mobile-toggle" id="panelToggle" aria-label="Открыть панель управления">☰</button>
+      </header>
+
+      <aside class="tour-panel glass" id="tourPanel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">ПРОСТРАНСТВО</span><h1>Комната<br /><em>и прихожая</em></h1></div>
+          <span class="panel-number">01 <i>/ 02</i></span>
+        </div>
+        <p class="panel-intro">Осмотритесь, пройдите через открытую дверь и почувствуйте пространство.</p>
+
+        <div class="section-label"><span>РЕЖИМ</span><span class="hairline"></span></div>
+        <div class="segmented" role="group" aria-label="Режим просмотра">
+          <button class="segment active" data-mode="walk"><span class="segment-icon">↗</span>Прогулка</button>
+          <button class="segment" data-mode="orbit"><span class="segment-icon">◉</span>Обзор 3D</button>
+        </div>
+        <button class="cutaway-row" id="cutawayToggle" aria-pressed="false"><span class="mini-icon">⌂</span><span><strong>Разрез / потолок</strong><small>Открыть план сверху</small></span><span class="switch"></span></button>
+
+        <div class="section-label"><span>РАКУРСЫ</span><span class="hairline"></span></div>
+        <div class="preset-grid">
+          <button class="preset active" data-preset="entry"><span class="preset-thumb thumb-entry">↗</span><span>Вход в комнату</span></button>
+          <button class="preset" data-preset="sofa"><span class="preset-thumb thumb-sofa">▱</span><span>Диван и зеркало</span></button>
+          <button class="preset" data-preset="window"><span class="preset-thumb thumb-window">▥</span><span>Окно и ТВ</span></button>
+          <button class="preset" data-preset="wardrobe"><span class="preset-thumb thumb-wardrobe">▤</span><span>Шкаф-купе</span></button>
+          <button class="preset" data-preset="hall"><span class="preset-thumb thumb-hall">⌑</span><span>Прихожая</span></button>
+          <button class="preset" data-preset="top"><span class="preset-thumb thumb-top">⌗</span><span>Сверху · план</span></button>
+        </div>
+
+        <div class="section-label"><span>АТМОСФЕРА</span><span class="hairline"></span></div>
+        <div class="light-control">
+          <span class="light-symbol" id="lightSymbol">☼</span>
+          <div class="light-copy"><strong id="lightName">Дневной свет</strong><small>Мягкий свет из окна</small></div>
+          <button class="switch-button" id="lightToggle" aria-label="Переключить освещение" aria-pressed="false"><span></span></button>
+        </div>
+        <button class="dimensions-row" id="dimensionsToggle" aria-pressed="false"><span class="ruler-icon">↔</span><span><strong>Размеры пространства</strong><small>Показать ориентировочные метры</small></span><span class="check-box">✓</span></button>
+
+        <div class="panel-footer"><span class="keyboard-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ходьба</span><span class="panel-footer-note">Модель · 2026</span></div>
+      </aside>
+      <div class="scene-caption glass" id="sceneCaption"><span class="caption-index">01</span><span><strong>Вход в комнату</strong><small>Главное пространство · вид от двери</small></span><span class="caption-cross">＋</span></div>
+      <div class="walk-hint glass" id="walkHint"><span class="mouse-icon">⌖</span><span>Нажмите на сцену, чтобы начать прогулку</span><kbd>ESC</kbd></div>
+      <div class="touch-controls" id="touchControls" aria-label="Управление на сенсорном экране">
+        <button data-move="forward" aria-label="Вперёд">↑</button><div><button data-move="left" aria-label="Влево">←</button><button data-move="back" aria-label="Назад">↓</button><button data-move="right" aria-label="Вправо">→</button></div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="loading-screen" id="loadingScreen"><div class="loading-mark">д</div><span>Подготавливаем пространство</span><div class="loading-track"><i></i></div></div>
+    </main>
+  </body>
+</html>
